@@ -6,9 +6,9 @@ adicionar.addEventListener("click", function(){
 });
 
 const formulario = document.getElementById("form_entrada");
-const tipo = document.getElementById("tipo");
+const tipo = document.getElementById("motivo");
 const valor = document.getElementById("valor");
-const data = document.getElementById("data");
+const data = document.getElementById("data_saida");
 const tabela = document.getElementById("novas_saídas");
 
 const api_url = "https://tesoureiroback-1.onrender.com/tesouraria/despesas";
