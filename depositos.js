@@ -9,7 +9,7 @@ const formulario = document.getElementById("form_entrada");
 const tipo = document.getElementById("tipo");
 const valor = document.getElementById("valor");
 const data = document.getElementById("data");
-const tabela = document.getElementById("novas_entradas");
+const tabela = document.getElementById("novas_saídas");
 
 const api_url = "https://tesoureiroback-1.onrender.com/tesouraria/despesas";
 
