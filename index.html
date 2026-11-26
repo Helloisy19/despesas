@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="depositos.css">
+
+    <title>Igreja Santa Fé_Tesouraria</title>
+
+</head>
+
+<body style="background: linear-gradient(to right, rgb(220, 189, 189), rgb(210, 180, 180)); display: flex;">
+
+    <!-- MENU LATERAL -->
+    <aside class="menu_lateral">
+        <div class="botao">
+            <button id="voltar"><<<<</button>
+        </div>
+        <nav class="menu">
+            <button id="pf"><img src="painel financeiro.png" alt="" width="25" height="25"> Painel Financeiro</button>
+            <button id="d"><img src="deposito.png" alt="" width="20" height="20">Entradas</button>
+            <button id="c" ><img src="comprovante.png" alt="" width="20" height="20">Comprovantes</button>
+            <button id="r"><img src="informacao-financeira.png" alt="" width="20" height="20">Relatorio</button>
+        </nav>
+    </aside>
+
+    <main style="flex: 1; padding: 20px;">
+        <h1 id="ent">Despesas</h1>
+        <p id="en">Saídas bancarias da igreja.</p>
+        
+        <div class="fu_add">
+            <div id="add_tran">+ Add nova saída</div>
+        </div>
+        
+        <div class="area_tabela">
+    <table class="tabela">
+        <thead>
+            <tr>
+                <th>DATA</th>
+                <th>VALOR</th>
+                <th>MOTIVO</th>
+            </tr>
+        </thead>
+
+        <tbody id="novas_saídas"></tbody>
+    </table>
+</div>
+        
+    </main>
+
+    <div class="seg_tel">
+        <div class="fun_add">
+            <h3 id="t">Nova Saída Financeira</h3>
+            <form id="form_entrada">>
+                        <!-- Campos do formulário -->
+
+                <div class="ti">
+                <label for="motivo">Motivo da saida</label>
+                <input type="text" id="tipo" placeholder="Qual o motivo do gasto"  name="tipo" required>  
+                </div>
+
+                <div class="v">
+                <label for="valor">Valor</label>
+                <input type="number" id="valor"  min="0.01" step="0.01" placeholder="R$0,00" name="valor" required>
+                </div>
+
+                <div class="d">
+                <label for="data_saida">Data:</label>
+                <input type="date" id="data" name="data" required>
+                </div>
+                <button type="submit" id="ad">SALVAR DESPESA</button>
+            </form>
+        </div>
+    </div>
+     
+    <script src="depositos.js"></script>
+    
+</body
+</html>
