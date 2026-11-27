@@ -16,35 +16,19 @@
     <!-- MENU LATERAL -->
     <aside class="menu_lateral">
         <div class="botao">
-            <button id="voltar">&lt;&lt;&lt;&lt;</button>
+            <button id="voltar"><<<<</button>
         </div>
-
         <nav class="menu">
-            <button id="pf">
-                <img src="painel financeiro.png" alt="" width="25" height="25">
-                Painel Financeiro
-            </button>
-
-            <button id="d">
-                <img src="deposito.png" alt="" width="20" height="20">
-                Entradas
-            </button>
-
-            <button id="c">
-                <img src="comprovante.png" alt="" width="20" height="20">
-                Comprovantes
-            </button>
-
-            <button id="r">
-                <img src="informacao-financeira.png" alt="" width="20" height="20">
-                Relatorio
-            </button>
+            <button id="pf"><img src="painel financeiro.png" alt="" width="25" height="25"> Painel Financeiro</button>
+            <button id="d"><img src="deposito.png" alt="" width="20" height="20">Entradas</button>
+            <button id="c" ><img src="comprovante.png" alt="" width="20" height="20">Comprovantes</button>
+            <button id="r"><img src="informacao-financeira.png" alt="" width="20" height="20">Relatorio</button>
         </nav>
     </aside>
 
     <main style="flex: 1; padding: 20px;">
         <h1 id="ent">Despesas</h1>
-        <p id="en">Saídas bancárias da igreja.</p>
+        <p id="en">Saídas bancarias da igreja.</p>
         
         <div class="fu_add">
             <div id="add_tran">+ Add nova saída</div>
@@ -66,49 +50,29 @@
         
     </main>
 
-    <!-- FORMULÁRIO DE NOVA DESPESA -->
     <div class="seg_tel">
         <div class="fun_add">
             <h3 id="t">Nova Saída Financeira</h3>
-
             <form id="form_entrada">
+                
+                <!-- Campos do formulário -->
 
-                <!-- Motivo da despesa -->
                 <div class="ti">
-                    <label for="motivo">Motivo da saída</label>
-                    <input 
-                        type="text" 
-                        id="motivo" 
-                        placeholder="Qual o motivo do gasto"  
-                        name="motivo" 
-                        required>
+                    <label for="motivo">Motivo da saida</label>
+                    <input type="text" id="motivo" placeholder="Qual o motivo do gasto" name="motivo" required>  
                 </div>
 
-                <!-- Valor -->
                 <div class="v">
                     <label for="valor">Valor</label>
-                    <input 
-                        type="number" 
-                        id="valor"  
-                        min="0.01" 
-                        step="0.01" 
-                        placeholder="R$0,00" 
-                        name="valor" 
-                        required>
+                    <input type="number" id="valor" min="0.01" step="0.01" placeholder="R$0,00" name="valor" required>
                 </div>
 
-                <!-- Data -->
                 <div class="d">
                     <label for="data_saida">Data:</label>
-                    <input 
-                        type="date" 
-                        id="data_saida" 
-                        name="data_saida" 
-                        required>
+                    <input type="date" id="data_saida" name="data_saida" required>
                 </div>
 
                 <button type="submit" id="ad">SALVAR DESPESA</button>
-
             </form>
         </div>
     </div>
