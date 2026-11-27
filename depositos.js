@@ -21,6 +21,10 @@ function formatarValor(valor) {
 }
 
 function formatarData(data) {
+    if (!data) {
+        return "Data não informada";
+    }
+
     const [ano, mes, dia] = data.split("-");
     return `${dia}/${mes}/${ano}`;
 }
@@ -34,6 +38,7 @@ async function carregar() {
         }
 
         const despesas = await resposta.json();
+        console.log("Despesas recebidas do backend:", despesas);
 
         tabela.innerHTML = "";
 
