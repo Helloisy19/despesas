@@ -4,9 +4,9 @@ adicionar.addEventListener("click", function() {
 });
 
 const formulario = document.getElementById("form_entrada");
-const motivoInput = document.getElementById("tipo"); // No HTML o id do input é "tipo"
-const valorInput = document.getElementById("valor");
-const dataInput = document.getElementById("data");   // No HTML o id do input é "data"
+const motivo = document.getElementById("tipo");
+const valor = document.getElementById("valor");
+const data_saida = document.getElementById("data");
 const tabela = document.getElementById("novas_saídas");
 const api_url = "https://onrender.com";
 
@@ -16,8 +16,7 @@ function formatarValor(valor) {
 
 function formatarData(data) {
     if (!data) return "";
-    // O LocalDate do Java geralmente vem no formato "YYYY-MM-DD"
-    const [ano, mes, dia] = String(data).split("-");
+    const [ano, mes, dia] = data.split("-");
     return `${dia}/${mes}/${ano}`;
 }
 
@@ -27,10 +26,10 @@ async function carregar() {
         if (!resposta.ok) {
             throw new Error("Erro ao buscar despesas");
         }
-        const despesas = await resposta.json();
+        const entradas = await resposta.json();
         tabela.innerHTML = "";
 
-        if (despesas.length === 0) {
+        if (entradas.length === 0) {
             const linha = document.createElement("tr");
             const coluna = document.createElement("td");
             coluna.colSpan = 3;
@@ -40,16 +39,15 @@ async function carregar() {
             return;
         }
 
-        despesas.forEach(function(despesa) {
+        entradas.forEach(function(entrada) {
             const linha = document.createElement("tr");
             const colData = document.createElement("td");
             const colValor = document.createElement("td");
             const colMotivo = document.createElement("td");
 
-            // Usando os nomes exatos da entidade Java: data_saida, valor e motivo
-            colData.textContent = formatarData(despesa.data_saida);
-            colValor.textContent = formatarValor(despesa.valor);
-            colMotivo.textContent = despesa.motivo;
+            colData.textContent = formatarData(entrada.data_saida);
+            colValor.textContent = formatarValor(entrada.valor);
+            colMotivo.textContent = entrada.motivo;
 
             linha.appendChild(colData);
             linha.appendChild(colValor);
@@ -65,11 +63,10 @@ async function carregar() {
 formulario.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    // Chaves exatamente iguais aos atributos da classe Despesas.java
     const dados = {
-        motivo: motivoInput.value.trim(),
-        valor: Number(valorInput.value),
-        data_saida: dataInput.value
+        motivo: motivo.value.trim(),
+        valor: Number(valor.value),
+        data_saida: data_saida.value
     };
 
     try {
@@ -85,8 +82,6 @@ formulario.addEventListener("submit", async function(event) {
         }
 
         await resposta.json();
-        
-        // Limpa, fecha o modal e atualiza a tabela sem mostrar alert
         formulario.reset();
         document.querySelector(".seg_tel").style.display = "none";
         await carregar();
