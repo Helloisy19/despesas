@@ -259,7 +259,7 @@ label{
     left: 10px;
     font-size: 40px;
 }
-#tipo{
+#motivo{
     position: absolute;
     top: 50px;
     left: -1px;
@@ -269,7 +269,7 @@ label{
     border-radius: 20px;
     box-sizing: border-box;
 }
-#tipo:focus{
+#motivo:focus{
     outline: none;
 }
 select:invalid{
@@ -314,7 +314,7 @@ select option:disabled{
     border-radius: 20px;
     box-sizing: border-box;   
 }
-#data{
+#data_saida{
     position: absolute;
     top: 43px;
     left: -5px;
@@ -324,7 +324,7 @@ select option:disabled{
     border-radius: 20px;
     box-sizing: border-box;
 }
-#data:focus{
+#data_saida:focus{
     outline: none;
 }
 #ad {
