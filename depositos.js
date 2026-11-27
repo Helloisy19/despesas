@@ -116,7 +116,7 @@ formulario.addEventListener("submit", async function(event) {
 
         console.log("despesa cadastrada:", entradaSalva);
 
-        /*alert("Entrada cadastrada com sucesso!");*/
+        alert("Entrada cadastrada com sucesso!");
 
         formulario.reset();
 
