@@ -78,9 +78,9 @@ formulario.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const dados = {
-        tipo: tipo.value,
+        motivo: tipo.value,
         valor: Number(valor.value),
-        data: data.value
+        data_saida: data.value
     };
 
     console.log("Dados enviados:", dados);
