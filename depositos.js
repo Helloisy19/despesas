@@ -1,21 +1,26 @@
+
 const adicionar = document.getElementById("add_tran");
+
 adicionar.addEventListener("click", function() {
     document.querySelector('.seg_tel').style.display = "flex";
 });
 
 const formulario = document.getElementById("form_entrada");
-const motivo = document.getElementById("tipo");
+const tipo = document.getElementById("motivo");
 const valor = document.getElementById("valor");
-const data_saida = document.getElementById("data");
+const data = document.getElementById("data_saida");
 const tabela = document.getElementById("novas_saídas");
-const api_url = "https://onrender.com";
+
+const api_url = "https://tesoureiroback-1.onrender.com/tesouraria/despesas";
 
 function formatarValor(valor) {
-    return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    return Number(valor).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
 }
 
 function formatarData(data) {
-    if (!data) return "";
     const [ano, mes, dia] = data.split("-");
     return `${dia}/${mes}/${ano}`;
 }
@@ -23,38 +28,47 @@ function formatarData(data) {
 async function carregar() {
     try {
         const resposta = await fetch(api_url);
+
         if (!resposta.ok) {
             throw new Error("Erro ao buscar despesas");
         }
-        const entradas = await resposta.json();
+
+        const despesas = await resposta.json();
+
         tabela.innerHTML = "";
 
-        if (entradas.length === 0) {
+        if (despesas.length === 0) {
             const linha = document.createElement("tr");
             const coluna = document.createElement("td");
+
             coluna.colSpan = 3;
             coluna.textContent = "Nenhuma despesa cadastrada";
+
             linha.appendChild(coluna);
             tabela.appendChild(linha);
+
             return;
         }
 
-        entradas.forEach(function(entrada) {
+        despesas.forEach(function(despesa) {
             const linha = document.createElement("tr");
+
             const colData = document.createElement("td");
             const colValor = document.createElement("td");
-            const colMotivo = document.createElement("td");
+            const colTipo = document.createElement("td");
 
-            colData.textContent = formatarData(entrada.data_saida);
-            colValor.textContent = formatarValor(entrada.valor);
-            colMotivo.textContent = entrada.motivo;
+            colData.textContent = formatarData(despesa.data);
+            colValor.textContent = formatarValor(despesa.valor);
+            colTipo.textContent = despesa.tipo;
 
             linha.appendChild(colData);
             linha.appendChild(colValor);
-            linha.appendChild(colMotivo);
+            linha.appendChild(colTipo);
+
             tabela.appendChild(linha);
         });
-    } catch (erro) {
+
+    } catch(erro) {
         console.error("Erro ao buscar despesas:", erro);
         alert("Não foi possível carregar as despesas!");
     }
@@ -64,15 +78,19 @@ formulario.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const dados = {
-        motivo: motivo.value.trim(),
+        tipo: tipo.value,
         valor: Number(valor.value),
-        data_saida: data_saida.value
+        data: data.value
     };
+
+    console.log("Dados enviados:", dados);
 
     try {
         const resposta = await fetch(api_url, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json"
+            },
             body: JSON.stringify(dados)
         });
 
@@ -81,11 +99,15 @@ formulario.addEventListener("submit", async function(event) {
             throw new Error(mensagem || "Erro ao cadastrar despesa");
         }
 
-        await resposta.json();
+        alert("Despesa cadastrada com sucesso!");
+
         formulario.reset();
+
         document.querySelector(".seg_tel").style.display = "none";
+
         await carregar();
-    } catch (erro) {
+
+    } catch(erro) {
         console.error("Erro ao cadastrar:", erro);
         alert("Não foi possível cadastrar! Verifique o console.");
     }
