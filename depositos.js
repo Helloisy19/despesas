@@ -40,6 +40,12 @@ async function carregar() {
         const despesas = await resposta.json();
         console.log("Despesas recebidas do backend:", despesas);
 
+    despesas.forEach(function(despesa) {
+        console.log("Motivo:", despesa.motivo);
+        console.log("Valor:", despesa.valor);
+        console.log("Data:", despesa.data_saida);
+});
+
         tabela.innerHTML = "";
 
         if (despesas.length === 0) {
