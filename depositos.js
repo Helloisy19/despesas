@@ -57,9 +57,9 @@ async function carregar() {
             const colValor = document.createElement("td");
             const colTipo = document.createElement("td");
 
-            colData.textContent = formatarData(despesa.data);
+            colData.textContent = formatarData(despesa.data_saida);
             colValor.textContent = formatarValor(despesa.valor);
-            colTipo.textContent = despesa.tipo;
+            colTipo.textContent = despesa.motivo;
 
             linha.appendChild(colData);
             linha.appendChild(colValor);
