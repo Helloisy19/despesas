@@ -4,11 +4,11 @@ adicionar.addEventListener("click", function() {
 });
 
 const formulario = document.getElementById("form_entrada");
-const tipo = document.getElementById("tipo");     
-const valor = document.getElementById("valor");
-const data = document.getElementById("data");     
+const motivoInput = document.getElementById("tipo"); // No HTML o id do input é "tipo"
+const valorInput = document.getElementById("valor");
+const dataInput = document.getElementById("data");   // No HTML o id do input é "data"
 const tabela = document.getElementById("novas_saídas");
-const api_url = "https://onrender.com/tesouraria/despesas";
+const api_url = "https://onrender.com";
 
 function formatarValor(valor) {
     return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -16,8 +16,8 @@ function formatarValor(valor) {
 
 function formatarData(data) {
     if (!data) return "";
-    const dataLimpa = data.split("T")[0];
-    const [ano, mes, dia] = dataLimpa.split("-");
+    // O LocalDate do Java geralmente vem no formato "YYYY-MM-DD"
+    const [ano, mes, dia] = String(data).split("-");
     return `${dia}/${mes}/${ano}`;
 }
 
@@ -46,9 +46,10 @@ async function carregar() {
             const colValor = document.createElement("td");
             const colMotivo = document.createElement("td");
 
-            colData.textContent = formatarData(despesa.data);
+            // Usando os nomes exatos da entidade Java: data_saida, valor e motivo
+            colData.textContent = formatarData(despesa.data_saida);
             colValor.textContent = formatarValor(despesa.valor);
-            colMotivo.textContent = despesa.tipo || despesa.motivo;
+            colMotivo.textContent = despesa.motivo;
 
             linha.appendChild(colData);
             linha.appendChild(colValor);
@@ -64,10 +65,11 @@ async function carregar() {
 formulario.addEventListener("submit", async function(event) {
     event.preventDefault();
 
+    // Chaves exatamente iguais aos atributos da classe Despesas.java
     const dados = {
-        tipo: tipo.value.trim(),
-        valor: Number(valor.value),
-        data: data.value
+        motivo: motivoInput.value.trim(),
+        valor: Number(valorInput.value),
+        data_saida: dataInput.value
     };
 
     try {
@@ -82,10 +84,9 @@ formulario.addEventListener("submit", async function(event) {
             throw new Error(mensagem || "Erro ao cadastrar despesa");
         }
 
-        const despesaSalva = await resposta.json();
-        console.log("Despesa cadastrada:", despesaSalva);
-        /*alert("Despesa cadastrada com sucesso!");*/
+        await resposta.json();
         
+        // Limpa, fecha o modal e atualiza a tabela sem mostrar alert
         formulario.reset();
         document.querySelector(".seg_tel").style.display = "none";
         await carregar();
