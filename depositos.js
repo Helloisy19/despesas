@@ -110,7 +110,7 @@ formulario.addEventListener("submit", async function(event) {
             throw new Error(mensagem || "Erro ao cadastrar despesa");
         }
 
-        alert("Despesa cadastrada com sucesso!");
+        /*alert("Despesa cadastrada com sucesso!");*/
 
         formulario.reset();
 
