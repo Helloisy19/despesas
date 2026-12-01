@@ -128,7 +128,7 @@ carregar();
 
 const voltar = document.getElementById("voltar");
 voltar.addEventListener("click", function(){
-    window.location.href = "https://helloisy19.github.io/tesoureiro/";
+    history.back();
 })
 const painel_financeiro = document.getElementById("pf");
 painel_financeiro.addEventListener("click", function(){
