@@ -125,3 +125,16 @@ formulario.addEventListener("submit", async function(event) {
 });
 
 carregar();
+
+const voltar = document.getElementById("voltar");
+voltar.addEventListener("click", function(){
+    window.location.href = "https://helloisy19.github.io/tesoureiro/";
+})
+const painel_financeiro = document.getElementById("pf");
+painel_financeiro.addEventListener("click", function(){
+    window.location.href = "https://helloisy19.github.io/tesoureiro/";
+})
+const despesas = document.getElementById("d")
+despesas.addEventListener("click", function(){
+    window.location.href = "https://helloisy19.github.io/entradas/"
+})
